@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plated Bistro - POS System</title>
+    <link rel="icon" href="img/plated_favicon.png" type="image/png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "DM Serif Display", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background-color: rgb(43, 43, 43);
+      }
+
+      .navbar {
+        background-color: #fff;
+        padding: 15px 20px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar-title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #f58c1c;
+      }
+
+      .navbar-user {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-family: sans-serif;
+      }
+
+      .navbar-link {
+        color: #333;
+        text-decoration: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+      }
+
+      .navbar-link:hover {
+        background-color: #f0f0f0;
+      }
+
+      .logout-btn {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: sans-serif;
+        font-size: 14px;
+      }
+
+      .logout-btn:hover {
+        background-color: #c82333;
+      }
+
+      .main-content {
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        flex: 1;
+      }
+
+      .container {
+        display: flex;
+        width: 100%;
+        max-width: 1200px;
+        gap: 20px;
+      }
+
+      .menu-section {
+        flex: 3;
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+      }
+
+      .order-section {
+        flex: 1;
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .section-title {
+        padding: 15px;
+        background-color: #f0f0f0;
+        border: 1px solid #e0e0e0;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        font-size: 24px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .add-product-btn {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: sans-serif;
+        font-size: 12px;
+      }
+
+      .add-product-btn:hover {
+        background-color: #218838;
+      }
+
+      .menu-items {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 15px;
+        gap: 15px;
+      }
+
+      .menu-item {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        width: calc(25% - 15px);
+        overflow: hidden;
+      }
+
+      .item-image {
+        width: 100%;
+        height: 80px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .item-details {
+        padding: 15px;
+      }
+
+      .item-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .item-price {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      .quantity-input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        font-family: sans-serif;
+      }
+
+      .button-container {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .add-btn {
+        background-color: #f58c1c;
+        color: rgb(255, 255, 255);
+        border: none;
+        padding: 8px 0;
+        width: 60%;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: sans-serif;
+        font-size: 14px;
+      }
+
+      .add-btn:hover {
+        background-color: #c05700;
+      }
+
+      .ordered-items {
+        padding: 15px;
+        flex-grow: 1;
+        overflow-y: auto;
+      }
+
+      .ordered-item {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 10px;
+      }
+
+      .ordered-item-name {
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .ordered-item-qty {
+        font-size: 14px;
+        color: green;
+        text-align: right;
+      }
+
+      .total-section {
+        padding: 15px;
+        border-top: 1px solid #e0e0e0;
+        margin-top: auto;
+      }
+
+      .total {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+
+      .payment-input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        font-family: sans-serif;
+      }
+
+      .pay-btn-container {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .pay-btn {
+        background-color: #f58c1c;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: sans-serif;
+        font-size: 16px;
+        width: 25%;
+      }
+
+      .pay-btn:hover {
+        background-color: #c05700;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .modal-content {
+        background-color: white;
+        margin: 15% auto;
+        padding: 20px;
+        border-radius: 8px;
+        width: 50%;
+        max-width: 500px;
+        text-align: center;
+      }
+
+      .close-btn {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 15px;
+      }
+
+      .close-btn:hover {
+        background-color: #0b5ed7;
+      }
+
+      .product-form {
+        text-align: left;
+      }
+
+      .product-form-group {
+        margin-bottom: 15px;
+      }
+
+      .product-form-label {
+        display: block;
+        margin-bottom: 5px;
+        font-family: sans-serif;
+      }
+
+      .product-form-input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-family: sans-serif;
+      }
+
+      .product-form-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .save-product-btn {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: sans-serif;
+      }
+
+      .save-product-btn:hover {
+        background-color: #218838;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="navbar-title">Plated Bistro - POS System</div>
+      <div class="navbar-user">
+        <span id="user-info"></span>
+        <a href="reports.html" class="navbar-link">Reports</a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <div class="container">
+        <div class="menu-section">
+          <div class="section-title">
+            Menu - Plated Bistro
+            <button class="add-product-btn" onclick="showAddProductModal()">
+              + Add Product
+            </button>
+          </div>
+          <div class="menu-items">
+            <!-- Products will be dynamically loaded -->
+          </div>
+        </div>
+
+        <div class="order-section">
+          <div class="section-title">Ordered Items</div>
+          <div class="ordered-items" id="ordered-items-container">
+            <!-- Ordered items will be added here dynamically -->
+          </div>
+          <div class="total-section">
+            <div class="total">Total: 0 PHP</div>
+            <input
+              type="number"
+              placeholder="Enter the amount here"
+              class="payment-input"
+              id="payment-input"
+              step="0.01"
+            />
+            <div class="pay-btn-container">
+              <button class="pay-btn">Pay!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="success-modal">
+      <div class="modal-content">
+        <p id="modal-message"></p>
+        <button class="close-btn" onclick="closeModal('success-modal')">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <div class="modal" id="product-modal">
+      <div class="modal-content">
+        <h2 style="margin-bottom: 20px; font-size: 24px">Add New Product</h2>
+        <form id="add-product-form" class="product-form">
+          <div class="product-form-group">
+            <label class="product-form-label" for="product-name"
+              >Product Name</label
+            >
+            <input
+              type="text"
+              id="product-name"
+              class="product-form-input"
+              required
+            />
+          </div>
+          <div class="product-form-group">
+            <label class="product-form-label" for="product-price"
+              >Price (PHP)</label
+            >
+            <input
+              type="number"
+              id="product-price"
+              class="product-form-input"
+              step="0.01"
+              min="0"
+              required
+            />
+          </div>
+          <div class="product-form-group">
+            <label class="product-form-label" for="product-image"
+              >Product Image</label
+            >
+            <input
+              type="file"
+              id="product-image"
+              class="product-form-input"
+              accept="image/*"
+              required
+            />
+            <div
+              id="image-preview-container"
+              style="margin-top: 10px; display: none"
+            >
+              <img
+                id="image-preview"
+                src=""
+                alt="Preview"
+                style="
+                  max-width: 200px;
+                  max-height: 150px;
+                  border: 1px solid #ccc;
+                  border-radius: 4px;
+                  padding: 5px;
+                "
+              />
+            </div>
+          </div>
+          <div class="product-form-buttons">
+            <button
+              type="button"
+              class="close-btn"
+              onclick="closeModal('product-modal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="save-product-btn">Add Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/pos.js"></script>
+    <script>
+      // Check authentication
+      const currentUser = requireAuth();
+      if (!currentUser) {
+        // Redirect will happen in requireAuth
+      } else {
+        // Display user info
+        document.getElementById(
+          "user-info"
+        ).textContent = `Logged in as: ${currentUser.username} (${currentUser.role})`;
+      }
+
+      // Initialize storage and render products
+      initStorage();
+
+      // Ensure products are rendered after initialization
+      if (typeof renderProducts === "function") {
+        renderProducts();
+      }
+
+      // Ensure POS is initialized after products are rendered
+      if (typeof initializePOS === "function") {
+        initializePOS();
+      }
+
+      // Product management
+      function showAddProductModal() {
+        document.getElementById("product-modal").style.display = "block";
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+        if (modalId === "product-modal") {
+          document.getElementById("add-product-form").reset();
+          // Clear image preview
+          document.getElementById("image-preview-container").style.display =
+            "none";
+          document.getElementById("image-preview").src = "";
+        }
+      }
+
+      // Image preview functionality (initialize after DOM is ready)
+      const imageInput = document.getElementById("product-image");
+      const imagePreview = document.getElementById("image-preview");
+      const imagePreviewContainer = document.getElementById(
+        "image-preview-container"
+      );
+
+      if (imageInput && imagePreview && imagePreviewContainer) {
+        imageInput.addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+              alert(
+                "Image size should be less than 5MB. Please select a smaller image."
+              );
+              this.value = "";
+              imagePreviewContainer.style.display = "none";
+              return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              imagePreview.src = event.target.result;
+              imagePreviewContainer.style.display = "block";
+            };
+            reader.onerror = function () {
+              alert("Error reading image file.");
+              imagePreviewContainer.style.display = "none";
+            };
+            reader.readAsDataURL(file);
+          } else {
+            imagePreviewContainer.style.display = "none";
+          }
+        });
+      }
+
+      document
+        .getElementById("add-product-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("product-name").value.trim();
+          const price = document.getElementById("product-price").value;
+          const imageFile = document.getElementById("product-image").files[0];
+
+          if (!name || !price) {
+            alert("Please fill in product name and price.");
+            return;
+          }
+
+          if (!imageFile) {
+            alert("Please select an image file.");
+            return;
+          }
+
+          // Convert image to base64 data URL
+          const reader = new FileReader();
+          reader.onload = function (event) {
+            const imageDataUrl = event.target.result;
+
+            const result = addProduct(
+              name,
+              price,
+              imageDataUrl,
+              currentUser.id
+            );
+
+            if (result.success) {
+              closeModal("product-modal");
+              renderProducts();
+              alert("Product added successfully!");
+            } else {
+              alert("Failed to add product.");
+            }
+          };
+          reader.onerror = function () {
+            alert("Error reading image file. Please try again.");
+          };
+          reader.readAsDataURL(imageFile);
+        });
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const productModal = document.getElementById("product-modal");
+        const successModal = document.getElementById("success-modal");
+        if (event.target === productModal) {
+          closeModal("product-modal");
+        }
+        if (event.target === successModal) {
+          closeModal("success-modal");
+        }
+      };
+    </script>
+  </body>
+</html>

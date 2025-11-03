@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plated Bistro - Transaction Reports</title>
+    <link rel="icon" href="img/plated_favicon.png" type="image/png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "DM Serif Display", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background-color: rgb(43, 43, 43);
+      }
+
+      .navbar {
+        background-color: #fff;
+        padding: 15px 20px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar-title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #f58c1c;
+      }
+
+      .navbar-links {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-family: sans-serif;
+      }
+
+      .navbar-link {
+        color: #333;
+        text-decoration: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+      }
+
+      .navbar-link:hover {
+        background-color: #f0f0f0;
+      }
+
+      .logout-btn {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: sans-serif;
+        font-size: 14px;
+      }
+
+      .logout-btn:hover {
+        background-color: #c82333;
+      }
+
+      .main-content {
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        flex: 1;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1400px;
+      }
+
+      .dashboard-section {
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+
+      .section-title {
+        padding: 15px;
+        background-color: #f0f0f0;
+        border-bottom: 1px solid #e0e0e0;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .section-content {
+        padding: 20px;
+      }
+
+      .filter-section {
+        display: flex;
+        gap: 15px;
+        align-items: end;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 5px;
+        font-family: sans-serif;
+        font-size: 14px;
+      }
+
+      .form-input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-family: sans-serif;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: sans-serif;
+        font-size: 14px;
+        height: 38px;
+      }
+
+      .btn-primary {
+        background-color: #f58c1c;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #c05700;
+      }
+
+      .btn-success {
+        background-color: #28a745;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background-color: #218838;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: sans-serif;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      th {
+        background-color: #f8f9fa;
+        font-weight: bold;
+      }
+
+      tr:hover {
+        background-color: #f8f9fa;
+      }
+
+      tfoot tr {
+        background-color: #f0f0f0;
+        font-weight: bold;
+      }
+
+      .transactions-table {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="navbar-title">Plated Bistro - Transaction Reports</div>
+      <div class="navbar-links">
+        <span id="user-info"></span>
+        <a href="pos.html" class="navbar-link">POS System</a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <div class="container">
+        <div class="dashboard-section">
+          <div class="section-title">Transaction History</div>
+          <div class="section-content">
+            <div class="filter-section">
+              <div class="form-group">
+                <label class="form-label" for="date-start">Start Date</label>
+                <input type="date" id="date-start" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="date-end">End Date</label>
+                <input type="date" id="date-end" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">&nbsp;</label>
+                <button id="filter-btn" class="btn btn-primary">Filter</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">&nbsp;</label>
+                <button id="print-pdf-btn" class="btn btn-success">
+                  Print PDF Report
+                </button>
+              </div>
+            </div>
+            <div id="transactions-container">
+              <!-- Transactions will be loaded here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/reports.js"></script>
+    <script>
+      // Check authentication
+      const currentUser = requireAuth();
+      if (!currentUser) {
+        // Redirect will happen in requireAuth
+      } else {
+        // Display user info
+        document.getElementById(
+          "user-info"
+        ).textContent = `Logged in as: ${currentUser.username} (${currentUser.role})`;
+      }
+
+      // Initialize storage
+      initStorage();
+    </script>
+  </body>
+</html>

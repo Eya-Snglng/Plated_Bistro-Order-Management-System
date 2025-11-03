@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plated Bistro - Login</title>
+    <link rel="icon" href="img/plated_favicon.png" type="image/png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "DM Serif Display", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: rgb(43, 43, 43);
+        padding: 20px;
+      }
+
+      .login-container {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 40px;
+        max-width: 400px;
+        width: 100%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .login-title {
+        font-size: 32px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 10px;
+        color: #f58c1c;
+      }
+
+      .login-subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 14px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #333;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-family: sans-serif;
+        font-size: 14px;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #f58c1c;
+      }
+
+      .login-btn {
+        width: 100%;
+        background-color: #f58c1c;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      .login-btn:hover {
+        background-color: #c05700;
+      }
+
+      .error-message {
+        color: red;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .demo-credentials {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: #f0f0f0;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+
+      .demo-credentials h3 {
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .demo-credentials p {
+        margin: 5px 0;
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="login-container">
+      <h1 class="login-title">Plated Bistro</h1>
+      <p class="login-subtitle">Order Management System</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            class="form-input"
+            placeholder="Enter your username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            class="form-input"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <div class="error-message" id="error-message"></div>
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+      
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      // Initialize storage
+      initStorage();
+
+      // Handle login form submission
+      document
+        .getElementById("login-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const username = document.getElementById("username").value.trim();
+          const password = document.getElementById("password").value;
+          const errorMessage = document.getElementById("error-message");
+
+          if (!username || !password) {
+            errorMessage.textContent =
+              "Please enter both username and password.";
+            errorMessage.style.display = "block";
+            return;
+          }
+
+          const result = login(username, password);
+
+          if (result.success) {
+            // Redirect based on role
+            if (result.user.role === "superadmin") {
+              window.location.href = "dashboard.html";
+            } else {
+              window.location.href = "pos.html";
+            }
+          } else {
+            errorMessage.textContent = result.message;
+            errorMessage.style.display = "block";
+          }
+        });
+    </script>
+  </body>
+</html>
